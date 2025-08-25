@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการใช้งาน PostController - Laravel</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', 'Noto Sans Thai', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .doc-container {
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            border: 1px solid rgba(209, 213, 219, 0.3);
+        }
+        
+        .code-block {
+            background: #1f2937;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .method-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            border: 1px solid rgba(209, 213, 219, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .method-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="doc-container p-8 shadow-2xl">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-file-code mr-3 text-indigo-600"></i>
+                    คู่มือการใช้งาน <span class="highlight">PostController</span>
+                </h1>
+                <p class="text-gray-600 text-lg">เอกสารอธิบายการทำงานของ Controller สำหรับจัดการโพสต์ใน Laravel</p>
+                <div class="mt-4 text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-2"></i>สร้างเมื่อ: {{ date('d/m/Y H:i') }}
+                </div>
+            </div>
+
+            <!-- Overview -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-info-circle mr-3 text-blue-500"></i>
+                    ภาพรวม
+                </h2>
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                    <p class="text-gray-700 leading-relaxed">
+                        <strong>PostController</strong> เป็น Controller หลักที่ใช้ในการจัดการระบบโพสต์ (Posts) ของแอปพลิเคชัน Laravel 
+                        ประกอบด้วยฟังก์ชันสำหรับแสดงรายการโพสต์, สร้างโพสต์ใหม่, บันทึกข้อมูล และแสดงข้อความยืนยัน
+                    </p>
+                </div>
+            </div>
+
+            <!-- File Information -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-folder-open mr-3 text-yellow-500"></i>
+                    ข้อมูลไฟล์
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 mb-2">ตำแหน่งไฟล์</h3>
+                        <code class="text-sm bg-gray-200 px-2 py-1 rounded">app/Http/Controllers/PostController.php</code>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-800 mb-2">Namespace</h3>
+                        <code class="text-sm bg-gray-200 px-2 py-1 rounded">App\\Http\\Controllers</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Methods Documentation -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-cogs mr-3 text-green-500"></i>
+                    รายละเอียดฟังก์ชัน
+                </h2>
+
+                <!-- index() Method -->
+                <div class="method-card p-6 mb-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">GET</div>
+                        <h3 class="text-xl font-bold text-gray-800">index()</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">แสดงรายการโพสต์ทั้งหมดในหน้าแรก</p>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">การทำงาน:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>สร้างข้อมูลโพสต์ตัวอย่าง (Hardcoded Data)</li>
+                            <li>ส่งข้อมูลไปยัง View 'Home'</li>
+                            <li>แสดงรายการโพสต์แบบ Static</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">Route:</h4>
+                        <code class="bg-gray-100 px-3 py-1 rounded text-sm">/posts</code>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">ตัวอย่างโค้ด:</h4>
+                        <div class="code-block text-green-400 text-sm">
+public function index()
+{
+    $posts = [
+        ['id' => 1, 'title' => 'Laravel 8 is Released!', 'posted_by' => 'Tania Rascia'],
+        ['id' => 2, 'title' => 'The Road to Vue 3: Vite', 'posted_by' => 'Lachlan Miller'],
+        // ...
+    ];
+    return view('Home', ['posts' => $posts]);
+}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- create() Method -->
+                <div class="method-card p-6 mb-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">GET</div>
+                        <h3 class="text-xl font-bold text-gray-800">create()</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">แสดงฟอร์มสำหรับสร้างโพสต์ใหม่</p>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">การทำงาน:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>เรียกใช้ View 'create'</li>
+                            <li>แสดงฟอร์มสำหรับกรอกข้อมูลโพสต์</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">Route:</h4>
+                        <code class="bg-gray-100 px-3 py-1 rounded text-sm">/create</code>
+                    </div>
+                </div>
+
+                <!-- store() Method -->
+                <div class="method-card p-6 mb-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">POST</div>
+                        <h3 class="text-xl font-bold text-gray-800">store()</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">บันทึกข้อมูลโพสต์ใหม่ลงในฐานข้อมูล</p>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">การทำงาน:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>ตรวจสอบความถูกต้องของข้อมูล (Validation)</li>
+                            <li>บันทึกข้อมูลลงฐานข้อมูลผ่าน Post Model</li>
+                            <li>Redirect ไปยังหน้าข้อความยืนยัน</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">Validation Rules:</h4>
+                        <div class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-400">
+                            <ul class="text-sm text-gray-700">
+                                <li><strong>title:</strong> จำเป็น, ความยาวไม่เกิน 255 ตัวอักษร</li>
+                                <li><strong>content:</strong> จำเป็น</li>
+                                <li><strong>posted_by:</strong> จำเป็น</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">Route:</h4>
+                        <code class="bg-gray-100 px-3 py-1 rounded text-sm">POST /store</code>
+                    </div>
+                </div>
+
+                <!-- message() Method -->
+                <div class="method-card p-6 mb-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">GET</div>
+                        <h3 class="text-xl font-bold text-gray-800">message()</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">แสดงรายการโพสต์จากฐานข้อมูลแบบแบ่งหน้า</p>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">การทำงาน:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>ดึงข้อมูลโพสต์จากฐานข้อมูล</li>
+                            <li>แบ่งหน้าแสดงผล (1 โพสต์ต่อหน้า)</li>
+                            <li>ส่งข้อมูลไปยัง View 'message'</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">Route:</h4>
+                        <code class="bg-gray-100 px-3 py-1 rounded text-sm">/message</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database Structure -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-database mr-3 text-red-500"></i>
+                    โครงสร้างฐานข้อมูล
+                </h2>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="font-semibold text-gray-800 mb-3">ตาราง: posts</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white p-3 rounded border">
+                            <h4 class="font-semibold text-blue-600">title</h4>
+                            <p class="text-sm text-gray-600">หัวข้อโพสต์</p>
+                        </div>
+                        <div class="bg-white p-3 rounded border">
+                            <h4 class="font-semibold text-blue-600">content</h4>
+                            <p class="text-sm text-gray-600">เนื้อหาโพสต์</p>
+                        </div>
+                        <div class="bg-white p-3 rounded border">
+                            <h4 class="font-semibold text-blue-600">posted_by</h4>
+                            <p class="text-sm text-gray-600">ผู้โพสต์</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Usage Flow -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-route mr-3 text-indigo-500"></i>
+                    ขั้นตอนการใช้งาน
+                </h2>
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg">
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex-1 min-w-48">
+                            <div class="bg-white p-4 rounded-lg shadow text-center">
+                                <div class="text-2xl mb-2">1️⃣</div>
+                                <h3 class="font-semibold">เข้าชม /posts</h3>
+                                <p class="text-sm text-gray-600">ดูรายการโพสต์</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-48">
+                            <div class="bg-white p-4 rounded-lg shadow text-center">
+                                <div class="text-2xl mb-2">2️⃣</div>
+                                <h3 class="font-semibold">เข้าชม /create</h3>
+                                <p class="text-sm text-gray-600">กรอกฟอร์มโพสต์</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-48">
+                            <div class="bg-white p-4 rounded-lg shadow text-center">
+                                <div class="text-2xl mb-2">3️⃣</div>
+                                <h3 class="font-semibold">ส่งข้อมูล</h3>
+                                <p class="text-sm text-gray-600">บันทึกลงฐานข้อมูล</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-48">
+                            <div class="bg-white p-4 rounded-lg shadow text-center">
+                                <div class="text-2xl mb-2">4️⃣</div>
+                                <h3 class="font-semibold">ดูผลลัพธ์</h3>
+                                <p class="text-sm text-gray-600">หน้าข้อความยืนยัน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center text-gray-500 text-sm pt-8 border-t">
+                <p>📖 เอกสารนี้สร้างขึ้นเพื่ออธิบายการทำงานของ PostController ใน Laravel Application</p>
+                <p class="mt-2">💻 สร้างด้วย Laravel Framework & Tailwind CSS</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.doc-container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.8s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
